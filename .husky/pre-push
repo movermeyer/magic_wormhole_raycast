@@ -1,0 +1,4 @@
+#!/bin/sh
+# Before pushing: known vulnerabilities and registry signatures, then a full Raycast build.
+npm run audit
+npm run build

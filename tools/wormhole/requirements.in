@@ -1,0 +1,5 @@
+# Magic Wormhole for the integration tests, with a local mailbox server and transit relay so the
+# tests never use public servers. Compile with: npm run tools:compile
+magic-wormhole==0.25.0
+magic-wormhole-mailbox-server==0.8.0
+magic-wormhole-transit-relay==0.5.0
