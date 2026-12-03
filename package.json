@@ -143,7 +143,7 @@
     {
       "name": "wormholeOptions",
       "title": "wormhole Options",
-      "description": "Options for every transfer, which go before send or receive: for example, a mailbox server and transit relay. Both computers must use the same mailbox server. See wormhole --help.",
+      "description": "Options for every transfer, which go before send or receive: for example, a mailbox server and transit relay. The sender and the receiver must use the same mailbox server. See wormhole --help.",
       "type": "textfield",
       "required": false,
       "default": "",

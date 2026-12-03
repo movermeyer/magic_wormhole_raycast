@@ -138,36 +138,33 @@ function again(transfer: Transfer): string {
  * `qrPath` is the QR code image for a send's code.
  */
 export function transferMarkdown(transfer: Transfer, qrPath?: string): string {
-  const name = escapeMarkdown(displayName(transfer));
-  const size = transfer.size ? ` (${escapeMarkdown(transfer.size)})` : "";
   const code = transfer.code;
 
   if (transfer.kind === "send") {
     switch (transfer.status) {
       case "succeeded":
-        return `# Sent\n\n**${name}**${size} arrived on the other computer.`;
+        return `# Sent\n\n${transfer.isDirectory ? "Folder" : "File"} sent successfully.`;
       case "cancelled":
-        return `# Cancelled\n\nStopped sending **${name}**. ${again(transfer)} sends it with a new code.`;
+        return `# Cancelled\n\nStopped sending. ${again(transfer)} sends it with a new code.`;
       case "expired":
-        return `# Timed out\n\nNobody received **${name}**${within(transfer)}, so the code no longer works. ${again(transfer)} sends it with a new code.`;
+        return `# Timed out\n\nNobody received it${within(transfer)}, so the code no longer works. ${again(transfer)} sends it with a new code.`;
       case "failed":
-        return `# Sending failed\n\nCouldn't send **${name}**. ${again(transfer)} tries again with a new code.\n\n${codeBlock(transfer.error ?? "")}`;
+        return `# Sending failed\n\nCouldn't send it. ${again(transfer)} tries again with a new code.\n\n${codeBlock(transfer.error ?? "")}`;
       case "running":
         if (!code) {
           const doing = transfer.phase === "preparing" ? "Compressing the folder…" : "Getting a code…";
-          return `# ${doing}\n\nSending **${name}**${size}.\n\n${backgroundNote(transfer)}`;
+          return `# ${doing}\n\n${backgroundNote(transfer)}`;
         }
         if (transfer.phase === "waiting") {
           return [
-            `# ${inlineCode(code)}`,
             "Give this code to the receiver, or scan this:",
+            `# ${inlineCode(code)}`,
             qrMarkdown(qrPath),
-            `Sending **${name}**${size}.`,
             backgroundNote(transfer),
           ].join("\n\n");
         }
         return [
-          `# Sending ${name}`,
+          "# Sending…",
           transfer.phase === "confirming" ? "Sent. Waiting for the receiver to confirm…" : progressMarkdown(transfer),
           `Code: ${inlineCode(code)}`,
           backgroundNote(transfer),
@@ -178,7 +175,7 @@ export function transferMarkdown(transfer: Transfer, qrPath?: string): string {
   switch (transfer.status) {
     case "succeeded":
       if (transfer.text !== undefined) return `# Message received\n\n${codeBlock(transfer.text)}`;
-      return `# Received\n\n**${name}**${size} is in ${escapeMarkdown(transfer.directory ?? "")}.`;
+      return `# Received\n\nSaved in ${escapeMarkdown(transfer.directory ?? "")}.`;
     case "cancelled":
       return `# Cancelled\n\nStopped receiving ${inlineCode(code ?? "")}. ${again(transfer)} receives it, if the sender is still waiting.`;
     case "expired":
@@ -190,7 +187,7 @@ export function transferMarkdown(transfer: Transfer, qrPath?: string): string {
         return `# Connecting…\n\nWaiting for the sender of ${inlineCode(code ?? "")}.\n\n${backgroundNote(transfer)}`;
       }
       return [
-        `# Receiving ${name}`,
+        "# Receiving…",
         transfer.phase === "unpacking" ? "Unpacking the folder…" : progressMarkdown(transfer),
         backgroundNote(transfer),
       ].join("\n\n");

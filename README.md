@@ -68,13 +68,13 @@ Received items go to the download folder (`~/Downloads` unless you change it). I
 | Download Folder  | `~/Downloads` | Where received items are saved.                                                   |
 | Clipboard        | on            | Copy the code as soon as a send starts.                                           |
 | Notifications    | on            | Show a notification when a transfer finishes or fails.                            |
-| Give Up After    | 5 minutes     | How long to wait for the other computer to connect.                               |
+| Give Up After    | 5 minutes     | How long to wait for the receiver or sender to connect.                           |
 | wormhole Options |               | Options before `send` or `receive`, such as `--relay-url` and `--transit-helper`. |
 | Send Options     |               | Options after `send`, such as `--code-length 3`. Not `--verify` or `--text`.      |
 | Receive Options  |               | Options after `receive`. Not `--verify` or `--output-file`.                       |
 | wormhole Path    |               | Where the `wormhole` program is.                                                  |
 
-The options are split into arguments the way a shell splits them, with quotes and backslashes, but no shell runs them: nothing in them is expanded. For example, to use your own servers, set **wormhole Options** to `--relay-url ws://example.com:4000/v1 --transit-helper tcp:example.com:4001`. Both computers must use the same mailbox server.
+The options are split into arguments the way a shell splits them, with quotes and backslashes, but no shell runs them: nothing in them is expanded. For example, to use your own servers, set **wormhole Options** to `--relay-url ws://example.com:4000/v1 --transit-helper tcp:example.com:4001`. The sender and the receiver must use the same mailbox server.
 
 ## How it works
 
@@ -82,7 +82,7 @@ Each transfer runs `wormhole` through a small shell script, [`assets/transfer.sh
 
 The QR code is the one `wormhole send --qr` prints, read back from its output and drawn as an image, so it is exactly the code `wormhole` makes (`wormhole-transfer:<code>`).
 
-Arguments are passed to `wormhole` as a list, never through a shell command line, and items and codes come after `--`, so file names can't be read as options. File names, messages and errors from the other computer are escaped before Raycast shows them.
+Arguments are passed to `wormhole` as a list, never through a shell command line, and items and codes come after `--`, so file names can't be read as options. File names and messages from the sender, and error messages, are escaped before Raycast shows them.
 
 ## Development
 

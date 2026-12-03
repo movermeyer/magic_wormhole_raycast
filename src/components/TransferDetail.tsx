@@ -1,4 +1,5 @@
 import { Clipboard, Detail, Icon, showToast, Toast } from "@raycast/api";
+import type { Image } from "@raycast/api";
 import { useEffect, useRef } from "react";
 import { useTransfer } from "../hooks/useTransfers.ts";
 import { displayName, statusColor, statusLabel, transferMarkdown } from "../lib/present.ts";
@@ -23,6 +24,8 @@ export function TransferDetail({ id }: { id: string }) {
 
   const { progress } = transfer;
   const qrPath = transfer.status === "running" ? qrImage(transfer) : undefined;
+  const nameTitle = transfer.isDirectory ? "Folder" : transfer.text === undefined ? "File" : "Message";
+  const nameIcon = transfer.isDirectory ? Icon.Folder : Icon.Document;
   return (
     <Detail
       markdown={transferMarkdown(transfer, qrPath)}
@@ -32,12 +35,12 @@ export function TransferDetail({ id }: { id: string }) {
           <Detail.Metadata.TagList title="Status">
             <Detail.Metadata.TagList.Item text={statusLabel(transfer)} color={statusColor(transfer)} />
           </Detail.Metadata.TagList>
-          {transfer.code && <Detail.Metadata.Label title="Code" text={transfer.code} icon={Icon.Key} />}
-          <Detail.Metadata.Label
-            title={transfer.isDirectory ? "Folder" : transfer.text === undefined ? "File" : "Message"}
-            text={displayName(transfer)}
-            icon={transfer.isDirectory ? Icon.Folder : Icon.Document}
-          />
+          {transfer.code && <CopyTag title="Code" value={transfer.code} icon={Icon.Key} />}
+          {transfer.name ? (
+            <CopyTag title={nameTitle} value={transfer.name} icon={nameIcon} />
+          ) : (
+            <Detail.Metadata.Label title={nameTitle} text={displayName(transfer)} icon={nameIcon} />
+          )}
           {transfer.size && <Detail.Metadata.Label title="Size" text={transfer.size} />}
           {progress && <Detail.Metadata.Separator />}
           {progress && <Detail.Metadata.Label title="Transferred" text={`${progress.done} of ${progress.total}`} />}
@@ -46,9 +49,9 @@ export function TransferDetail({ id }: { id: string }) {
             <Detail.Metadata.Label title="Time Left" text={progress.remaining} icon={Icon.Clock} />
           )}
           <Detail.Metadata.Separator />
-          {transfer.kind === "send" && transfer.item && <Detail.Metadata.Label title="Path" text={transfer.item} />}
+          {transfer.kind === "send" && transfer.item && <CopyTag title="Path" value={transfer.item} />}
           {transfer.kind === "receive" && transfer.directory && (
-            <Detail.Metadata.Label title="Save To" text={transfer.receivedPath ?? transfer.directory} />
+            <CopyTag title="Save To" value={transfer.receivedPath ?? transfer.directory} />
           )}
           <Detail.Metadata.Label title="Started" text={new Date(transfer.createdAt).toLocaleString()} />
           {transfer.finishedAt !== undefined && (
@@ -58,5 +61,25 @@ export function TransferDetail({ id }: { id: string }) {
       }
       actions={<TransferActions transfer={transfer} onChange={refresh} qrPath={qrPath} inDetail />}
     />
+  );
+}
+
+/**
+ * A metadata row whose value copies to the clipboard when clicked. Raycast's metadata labels
+ * can't be clicked, but tags can, so the value is shown as a single tag.
+ */
+function CopyTag({ title, value, icon }: { title: string; value: string; icon?: Image.ImageLike }) {
+  return (
+    <Detail.Metadata.TagList title={title}>
+      <Detail.Metadata.TagList.Item
+        text={value}
+        icon={icon}
+        onAction={() =>
+          void Clipboard.copy(value).then(() =>
+            showToast({ style: Toast.Style.Success, title: `${title} copied`, message: value }),
+          )
+        }
+      />
+    </Detail.Metadata.TagList>
   );
 }
