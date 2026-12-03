@@ -1,5 +1,7 @@
 # Magic Wormhole for Raycast
 
+![Raycast search for "wormhole" listing the Magic Wormhole commands: Quick Send Finder Selection, Wormhole Transfers, Send Files, Receive Files and Cancel All Transfers](media/raycast-commands.png)
+
 Send and receive files and folders with [Magic Wormhole](https://magic-wormhole.readthedocs.io/) from Raycast.
 
 > [!NOTE]
