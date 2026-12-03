@@ -9,6 +9,38 @@ Magic Wormhole sends files between two computers. The sender gets a short code s
 
 This is the Raycast version of the [Send via Magic Wormhole Finder Quick Action](https://github.com/movermeyer/magic_wormhole_quick_action). Instead of a terminal window, the code and the transfer's progress appear in Raycast, and transfers keep going in the background until they finish or give up (see **Give Up After**).
 
+## Install
+
+This extension isn't in the Raycast Store. You install it from a copy of this repository as a development extension, and it stays in Raycast after that, including after restarts.
+
+You need:
+
+- macOS and [Raycast](https://www.raycast.com/)
+- Magic Wormhole: `brew install magic-wormhole`
+- [Node.js](https://nodejs.org/) 26, the version in [`.nvmrc`](.nvmrc). With [nvm](https://github.com/nvm-sh/nvm), run `nvm install` in this folder.
+
+Then:
+
+```sh
+git clone https://github.com/movermeyer/magic_wormhole_raycast.git
+cd magic_wormhole_raycast
+npm ci
+npm run dev
+```
+
+Wait for `built extension successfully`, then press Ctrl+C. The commands are now in Raycast: search for **Send Files** or **Wormhole Transfers**.
+
+To update, pull the latest changes and run `npm ci` and `npm run dev` again.
+
+The extension looks for `wormhole` in `/opt/homebrew/bin`, `/usr/local/bin` and `~/.local/bin`. Set **wormhole Path** in the preferences if it's somewhere else.
+
+## Uninstall
+
+1. Run **Cancel All Transfers** if any transfers are still running. Transfers run outside Raycast, so uninstalling doesn't stop them.
+2. In Raycast, select any of the extension's commands, open the actions with ⌘K and choose **Uninstall Extension**. You can also do this in Raycast's Settings, under Extensions.
+
+Uninstalling removes the extension and its transfer history. Received files stay in your download folder.
+
 ## Commands
 
 | Command                         | What it does                                                                                                                                                                                         |
@@ -17,6 +49,7 @@ This is the Raycast version of the [Send via Magic Wormhole Finder Quick Action]
 | **Quick Send Finder Selection** | Sends what's selected in Finder without asking anything, copies the code (with several items, one line per item: `name: code`) and opens the transfer's page, or a list of the transfers it started. |
 | **Receive Files**               | Enter a code to receive a file, folder or text message. Fills in a code from the clipboard if there is one. The code can also be given as the command's argument, to start straight away.            |
 | **Wormhole Transfers**          | Current and past transfers: copy codes, follow progress, cancel, reveal received files, send again.                                                                                                  |
+| **Cancel All Transfers**        | Cancel every transfer that's still running, after asking.                                                                                                                                            |
 
 `wormhole send` sends one thing at a time, so when you send several items each gets its own code, as in the Quick Action. A folder is sent as one item.
 
@@ -25,13 +58,6 @@ Transfers run on their own, outside Raycast: you can close Raycast while a sende
 A send gives up if nobody enters its code within 5 minutes, and a receive if the sender doesn't connect within 5 minutes; change this with **Give Up After**. Once data starts to flow, the transfer runs until it's done, however long that takes. Time spent compressing a folder before the code appears doesn't count.
 
 Received items go to the download folder (`~/Downloads` unless you change it). If something there already has the same name, the new item gets a number, such as `photo 2.jpg`; nothing is replaced.
-
-## Requirements
-
-- macOS and [Raycast](https://www.raycast.com/)
-- Magic Wormhole: `brew install magic-wormhole`
-
-The extension looks for `wormhole` in `/opt/homebrew/bin`, `/usr/local/bin` and `~/.local/bin`. Set **wormhole Path** in the preferences if it's somewhere else.
 
 ## Preferences
 

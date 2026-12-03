@@ -10,5 +10,5 @@
 - Received items never replace existing files.
 - QR codes for phone apps, the same ones `wormhole send --qr` draws.
 - Transfers give up if the other computer doesn't connect within 5 minutes (configurable).
-- Cancel all transfers at once.
+- **Cancel All Transfers**: cancel every running transfer at once, as a command or from Wormhole Transfers.
 - Pass your own options to `wormhole`, `wormhole send` and `wormhole receive`.

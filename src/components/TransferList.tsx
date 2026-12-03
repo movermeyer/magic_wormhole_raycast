@@ -1,27 +1,23 @@
-import { Action, Alert, confirmAlert, Icon, Keyboard, List, showToast, Toast } from "@raycast/api";
+import { Action, ActionPanel, Icon, Keyboard, launchCommand, LaunchType, List, showToast, Toast } from "@raycast/api";
 import { useTransfers } from "../hooks/useTransfers.ts";
 import { displayName, statusColor, statusLabel, transferIcon } from "../lib/present.ts";
 import { cancelAllTransfers, removeTransfer } from "../lib/raycast.ts";
 import type { Transfer } from "../lib/raycast.ts";
 import { TransferActions } from "./TransferActions.tsx";
 import { TransferDetail } from "./TransferDetail.tsx";
+import { confirmCancelAll, transferCount } from "../lib/cancel.ts";
+import { SHORTCUTS } from "../lib/shortcuts.ts";
 
 function TransferItem({ transfer, refresh, all }: { transfer: Transfer; refresh: () => void; all: Transfer[] }) {
   const finished = all.filter((t) => t.status !== "running");
   const runningCount = all.filter((t) => t.status === "running").length;
 
   async function cancelAll() {
-    const confirmed = await confirmAlert({
-      title: `Cancel ${runningCount === 1 ? "1 transfer" : `${String(runningCount)} transfers`}?`,
-      message: "Codes that haven't been used yet stop working, and transfers in progress stop.",
-      icon: Icon.XMarkCircle,
-      primaryAction: { title: "Cancel All", style: Alert.ActionStyle.Destructive },
-      dismissAction: { title: "Keep Them" },
-    });
+    const confirmed = await confirmCancelAll(runningCount);
     if (!confirmed) return;
     const count = cancelAllTransfers();
     refresh();
-    await showToast({ style: Toast.Style.Success, title: `Cancelled ${String(count)}` });
+    await showToast({ style: Toast.Style.Success, title: `Cancelled ${transferCount(count)}` });
   }
 
   return (
@@ -82,7 +78,23 @@ export function TransferList({ ids }: { ids?: string[] }) {
       <List.EmptyView
         icon={Icon.ArrowUpCircle}
         title="No transfers"
-        description="Use Send Files or Receive Files to start one."
+        description={`Start one with Send Files (${SHORTCUTS.send.label}) or Receive Files (${SHORTCUTS.receive.label}).`}
+        actions={
+          <ActionPanel>
+            <Action
+              title="Send Files"
+              icon={Icon.ArrowUpCircle}
+              shortcut={SHORTCUTS.send.shortcut}
+              onAction={() => void launchCommand({ name: "send", type: LaunchType.UserInitiated })}
+            />
+            <Action
+              title="Receive Files"
+              icon={Icon.ArrowDownCircle}
+              shortcut={SHORTCUTS.receive.shortcut}
+              onAction={() => void launchCommand({ name: "receive", type: LaunchType.UserInitiated })}
+            />
+          </ActionPanel>
+        }
       />
       <List.Section title="In Progress">
         {running.map((t) => (
