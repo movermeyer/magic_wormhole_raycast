@@ -1,0 +1,227 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "magic-wormhole",
+  "title": "Magic Wormhole",
+  "description": "Send and receive files and folders between computers with Magic Wormhole: get a short code, give it to the receiver, and the file comes across encrypted end to end.",
+  "icon": "extension-icon.png",
+  "author": "movermeyer",
+  "categories": [
+    "Productivity",
+    "Developer Tools"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "platforms": [
+    "macOS"
+  ],
+  "commands": [
+    {
+      "name": "send",
+      "title": "Send Files",
+      "subtitle": "Magic Wormhole",
+      "description": "Send files or folders with Magic Wormhole. Starts with the items selected in Finder.",
+      "mode": "view",
+      "keywords": [
+        "wormhole",
+        "send",
+        "share",
+        "transfer",
+        "file"
+      ]
+    },
+    {
+      "name": "quick-send",
+      "title": "Quick Send Finder Selection",
+      "subtitle": "Magic Wormhole",
+      "description": "Send the items selected in Finder with Magic Wormhole and copy the code, without opening a window.",
+      "mode": "no-view",
+      "keywords": [
+        "wormhole",
+        "send",
+        "quick",
+        "finder"
+      ]
+    },
+    {
+      "name": "receive",
+      "title": "Receive Files",
+      "subtitle": "Magic Wormhole",
+      "description": "Receive a file, folder or message by entering a Magic Wormhole code.",
+      "mode": "view",
+      "arguments": [
+        {
+          "name": "code",
+          "type": "text",
+          "placeholder": "Code (optional)",
+          "required": false
+        }
+      ],
+      "keywords": [
+        "wormhole",
+        "receive",
+        "download",
+        "get"
+      ]
+    },
+    {
+      "name": "transfers",
+      "title": "Wormhole Transfers",
+      "subtitle": "Magic Wormhole",
+      "description": "See current and past transfers: copy codes, follow progress, cancel and reveal received files.",
+      "mode": "view",
+      "keywords": [
+        "wormhole",
+        "history",
+        "transfers",
+        "progress"
+      ]
+    },
+    {
+      "name": "cancel-all",
+      "title": "Cancel All Transfers",
+      "description": "Cancel every transfer that is still running, after asking.",
+      "mode": "no-view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "downloadDirectory",
+      "title": "Download Folder",
+      "description": "Where received files and folders are saved.",
+      "type": "directory",
+      "required": false,
+      "default": "~/Downloads"
+    },
+    {
+      "name": "copyCode",
+      "title": "Clipboard",
+      "description": "Copy the wormhole code to the clipboard as soon as a send starts.",
+      "type": "checkbox",
+      "required": false,
+      "default": true,
+      "label": "Copy code when sending"
+    },
+    {
+      "name": "notify",
+      "title": "Notifications",
+      "description": "Show a macOS notification when a transfer finishes or fails, even if Raycast is closed.",
+      "type": "checkbox",
+      "required": false,
+      "default": true,
+      "label": "Notify when a transfer finishes"
+    },
+    {
+      "name": "timeout",
+      "title": "Give Up After",
+      "description": "How long a send waits for someone to enter its code, and a receive waits for the sender, before giving up. Once a transfer starts, it runs until it is done.",
+      "type": "dropdown",
+      "required": false,
+      "default": "300",
+      "data": [
+        {
+          "title": "1 minute",
+          "value": "60"
+        },
+        {
+          "title": "5 minutes",
+          "value": "300"
+        },
+        {
+          "title": "15 minutes",
+          "value": "900"
+        },
+        {
+          "title": "1 hour",
+          "value": "3600"
+        },
+        {
+          "title": "Never",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "name": "wormholeOptions",
+      "title": "wormhole Options",
+      "description": "Options for every transfer, which go before send or receive: for example, a mailbox server and transit relay. Both computers must use the same mailbox server. See wormhole --help.",
+      "type": "textfield",
+      "required": false,
+      "default": "",
+      "placeholder": "--relay-url ws://example.com:4000/v1 --transit-helper tcp:example.com:4001"
+    },
+    {
+      "name": "sendOptions",
+      "title": "Send Options",
+      "description": "Options that go after send: for example, --code-length 3 for a longer code. See wormhole send --help. --verify and --text can't be used.",
+      "type": "textfield",
+      "required": false,
+      "default": "",
+      "placeholder": "--code-length 3"
+    },
+    {
+      "name": "receiveOptions",
+      "title": "Receive Options",
+      "description": "Options that go after receive. See wormhole receive --help. --verify and --output-file can't be used.",
+      "type": "textfield",
+      "required": false,
+      "default": "",
+      "placeholder": "--hide-progress"
+    },
+    {
+      "name": "wormholePath",
+      "title": "wormhole Path",
+      "description": "Path to the wormhole program. Leave empty to look in /opt/homebrew/bin, /usr/local/bin and ~/.local/bin.",
+      "type": "textfield",
+      "required": false,
+      "default": ""
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "2.15.0",
+    "react": "19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@raycast/eslint-config": "2.2.0",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "eslint": "10.16.0",
+    "eslint-plugin-regexp": "3.3.3",
+    "eslint-plugin-security": "4.2.1",
+    "husky": "9.1.7",
+    "lockfile-lint": "5.1.1",
+    "markdownlint-cli2": "0.24.2",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
+  },
+  "scripts": {
+    "build": "ray build --environment dist --output dist --non-interactive",
+    "dev": "ray develop",
+    "check": "npm run lint && npm test",
+    "lint": "npm run typecheck && npm run lint:eslint && npm run lint:format && npm run lint:markdown && npm run lint:shell && npm run lint:actions && npm run lint:lockfile",
+    "typecheck": "tsc --project tsconfig.json",
+    "lint:eslint": "eslint --max-warnings 0 .",
+    "lint:format": "prettier --check .",
+    "lint:markdown": "markdownlint-cli2 \"**/*.md\"",
+    "lint:shell": "uv run --quiet --no-project --with-requirements tools/lint/requirements.txt -- shellcheck assets/transfer.sh .husky/pre-commit .husky/pre-push",
+    "lint:actions": "uv run --quiet --no-project --with-requirements tools/lint/requirements.txt -- actionlint && uv run --quiet --no-project --with-requirements tools/lint/requirements.txt -- zizmor --offline --min-severity=low .github",
+    "lint:lockfile": "lockfile-lint",
+    "lint:raycast": "ray lint",
+    "fix": "eslint --fix . && prettier --write .",
+    "test": "node --test \"test/unit/**/*.test.ts\"",
+    "test:integration": "uv run --quiet --no-project --with-requirements tools/wormhole/requirements.txt -- node --test \"test/integration/**/*.test.ts\"",
+    "audit": "npm audit && npm audit signatures",
+    "tools:compile": "for d in lint wormhole; do uv pip compile --quiet --generate-hashes --universal --python-version 3.13 tools/$d/requirements.in -o tools/$d/requirements.txt; done",
+    "prepare": "husky"
+  },
+  "engines": {
+    "node": ">=26.12.1"
+  },
+  "allowScripts": {
+    "esbuild": false
+  },
+  "overrides": {
+    "katex": "0.19.1"
+  }
+}

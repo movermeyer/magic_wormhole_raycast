@@ -1,0 +1,4 @@
+# Linters that come as Python packages. Compile with: npm run tools:compile
+shellcheck-py==0.11.0.1
+actionlint-py==1.7.12.25
+zizmor==1.33.1

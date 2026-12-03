@@ -1,0 +1,44 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # Wait a week after a release, so a compromised or broken version is likely caught first.
+    cooldown:
+      default-days: 7
+    # Keep exact versions in package.json.
+    versioning-strategy: increase
+    groups:
+      raycast:
+        patterns: ["@raycast/*"]
+      lint:
+        patterns:
+          - "eslint"
+          - "eslint-*"
+          - "@eslint/*"
+          - "typescript-eslint"
+          - "prettier"
+          - "markdownlint-cli2"
+          - "lockfile-lint"
+      types:
+        patterns: ["@types/*"]
+
+  - package-ecosystem: pip
+    directories:
+      - /tools/lint
+      - /tools/wormhole
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]

@@ -1,0 +1,6 @@
+# https://www.shellcheck.net/wiki/
+shell=sh
+enable=all
+# Braces around every variable reference: style only.
+disable=SC2250
+external-sources=false

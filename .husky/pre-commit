@@ -1,0 +1,5 @@
+#!/bin/sh
+# Every linter and the unit tests run before each commit. CI runs them again, so skipping this
+# hook (git commit --no-verify) only delays the failure.
+npm run lint
+npm test
