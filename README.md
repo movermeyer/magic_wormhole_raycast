@@ -9,7 +9,7 @@ Send and receive files and folders with [Magic Wormhole](https://magic-wormhole.
 
 Magic Wormhole sends files between two computers. The sender gets a short code such as `7-crossover-clockwork`. The receiver enters that code and the file comes across, encrypted end to end. Neither person needs an account, and the two computers don't need to be on the same network.
 
-This is the Raycast version of the [Send via Magic Wormhole Finder Quick Action](https://github.com/movermeyer/magic_wormhole_quick_action). Instead of a terminal window, the code and the transfer's progress appear in Raycast, and transfers keep going in the background until they finish or give up (see **Give Up After**).
+This is the Raycast version of the [Send via Magic Wormhole Finder Quick Action](https://github.com/movermeyer/magic_wormhole_macos_quick_action). Instead of a terminal window, the code and the transfer's progress appear in Raycast, and transfers keep going in the background until they finish or give up (see **Give Up After**).
 
 ## Install
 
