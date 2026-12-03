@@ -34,6 +34,9 @@ jobs:
           version: "0.13.12"
           enable-cache: false
       - run: npm ci
+      # The type check needs raycast-env.d.ts, the types for the preferences and command
+      # arguments, which Raycast generates from package.json when it builds.
+      - run: npm run build
       - run: npm run lint
 
   test:

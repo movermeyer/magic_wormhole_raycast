@@ -93,6 +93,8 @@ npm run check      # every linter, then the unit tests
 npm run test:integration  # real transfers, through servers started on 127.0.0.1
 ```
 
+`npm run dev` and `npm run build` generate `raycast-env.d.ts`, the types for the preferences and command arguments, from `package.json`. Run one of them before `npm run check` in a new clone.
+
 The integration tests start their own Magic Wormhole mailbox server and transit relay, listening on 127.0.0.1 only, and fail if a transfer doesn't go through them: they never use the public servers. `npm run test:integration` runs them with pinned versions of `wormhole` and both servers, from [`tools/wormhole`](tools/wormhole).
 
 The code that runs transfers is in [`src/lib/core`](src/lib/core). It doesn't use the Raycast API, so Node.js runs its tests directly from the TypeScript source with its built-in test runner. [`src/lib/raycast.ts`](src/lib/raycast.ts) connects it to Raycast's preferences and folders.
