@@ -177,7 +177,7 @@
     }
   ],
   "dependencies": {
-    "@raycast/api": "2.15.0",
+    "@raycast/api": "2.15.1",
     "react": "19.3.1"
   },
   "devDependencies": {
