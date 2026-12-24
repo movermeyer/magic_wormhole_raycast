@@ -185,15 +185,15 @@
     "@raycast/eslint-config": "2.2.0",
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",
-    "eslint": "10.16.0",
+    "eslint": "10.17.0",
     "eslint-plugin-regexp": "3.3.3",
     "eslint-plugin-security": "4.2.1",
     "husky": "9.1.7",
     "lockfile-lint": "5.1.1",
     "markdownlint-cli2": "0.24.2",
-    "prettier": "3.10.1",
+    "prettier": "3.10.3",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.74.0"
+    "typescript-eslint": "8.76.0"
   },
   "scripts": {
     "build": "ray build --environment dist --output dist --non-interactive",
